@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JR Training Institute | Student Registration</title>
+<style>
+  :root{
+    --navy:#1b2a4a;
+    --navy-dark:#101b30;
+    --teal:#1f8a70;
+    --teal-light:#e8f6f2;
+    --amber:#e8a13d;
+    --bg:#f5f7fa;
+    --card:#ffffff;
+    --text:#1b2a4a;
+    --muted:#6b7686;
+    --error:#d64545;
+    --radius:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+  }
+
+  /* HEADER */
+  header{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-dark) 100%);
+    color:#fff;
+    padding:20px 5%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+  }
+  .logo-area{display:flex;align-items:center;gap:12px;}
+  .logo-circle{
+    width:46px;height:46px;border-radius:50%;
+    background:var(--amber);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;color:var(--navy-dark);font-size:18px;
+  }
+  header h1{font-size:1.4rem;letter-spacing:0.5px;}
+  header p{font-size:0.8rem;color:#c9d3e0;}
+
+  nav{
+    background:var(--navy-dark);
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding:12px 0;
+    flex-wrap:wrap;
+  }
+  nav a{
+    color:#dfe6f0;
+    text-decoration:none;
+    font-size:0.95rem;
+    padding:6px 10px;
+    border-radius:6px;
+    transition:all 0.25s ease;
+  }
+  nav a:hover{
+    background:var(--amber);
+    color:var(--navy-dark);
+    font-weight:600;
+  }
+
+  main{
+    max-width:1100px;
+    margin:30px auto;
+    padding:0 5%;
+  }
+
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:0 4px 20px rgba(27,42,74,0.08);
+    padding:30px;
+    margin-bottom:30px;
+  }
+
+  .card h2{
+    color:var(--navy);
+    border-left:5px solid var(--teal);
+    padding-left:12px;
+    margin-bottom:20px;
+    font-size:1.4rem;
+  }
+
+  /* FORM */
+  form{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+  }
+  .full-width{grid-column:1/-1;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  label{font-weight:600;font-size:0.9rem;color:var(--navy);}
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  select,
+  textarea{
+    padding:10px 12px;
+    border:1px solid #d3dae4;
+    border-radius:8px;
+    font-size:0.95rem;
+    background:#fafcfe;
+    transition:border-color 0.2s, box-shadow 0.2s;
+    font-family:inherit;
+  }
+  input:focus, select:focus, textarea:focus{
+    outline:none;
+    border-color:var(--teal);
+    box-shadow:0 0 0 3px rgba(31,138,112,0.15);
+  }
+  textarea{resize:vertical;min-height:70px;}
+
+  .radio-group, .checkbox-group{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    align-items:center;
+    padding-top:4px;
+  }
+  .radio-group label, .checkbox-group label{
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    cursor:pointer;
+    font-size:0.9rem;
+  }
+  input[type="radio"], input[type="checkbox"]{
+    accent-color:var(--teal);
+    width:16px;height:16px;
+    cursor:pointer;
+  }
+
+  .error-msg{
+    color:var(--error);
+    font-size:0.78rem;
+    min-height:16px;
+  }
+
+  .btn-row{
+    grid-column:1/-1;
+    display:flex;
+    gap:15px;
+    margin-top:10px;
+    flex-wrap:wrap;
+  }
+  button{
+    padding:12px 28px;
+    border:none;
+    border-radius:8px;
+    font-size:0.95rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  button:hover{transform:translateY(-2px);}
+  .btn-submit{
+    background:var(--teal);
+    color:#fff;
+    box-shadow:0 4px 12px rgba(31,138,112,0.35);
+  }
+  .btn-submit:hover{background:#186a55;}
+  .btn-reset{
+    background:#eceff3;
+    color:var(--navy);
+  }
+  .btn-reset:hover{background:#dbe1ea;}
+
+  /* TABLE */
+  .table-wrap{overflow-x:auto;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.92rem;
+  }
+  thead tr{
+    background:var(--navy);
+    color:#fff;
+  }
+  th, td{
+    padding:12px 14px;
+    text-align:left;
+  }
+  tbody tr{
+    border-bottom:1px solid #e7ebf1;
+    transition:background 0.2s;
+  }
+  tbody tr:hover{background:var(--teal-light);}
+  tbody tr:nth-child(even){background:#fafcfe;}
+  tbody tr:nth-child(even):hover{background:var(--teal-light);}
+
+  .empty-state{
+    text-align:center;
+    padding:30px;
+    color:var(--muted);
+    font-style:italic;
+  }
+
+  .skill-tag{
+    display:inline-block;
+    background:var(--teal-light);
+    color:var(--teal);
+    padding:2px 8px;
+    border-radius:20px;
+    font-size:0.75rem;
+    margin:2px;
+  }
+
+  footer{
+    background:var(--navy-dark);
+    color:#c9d3e0;
+    text-align:center;
+    padding:20px 5%;
+    font-size:0.85rem;
+    margin-top:40px;
+  }
+  footer a{color:var(--amber);text-decoration:none;}
+
+  @media (max-width:700px){
+    form{grid-template-columns:1fr;}
+    header{flex-direction:column;align-items:flex-start;gap:10px;}
+    nav{gap:14px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-area">
+    <div class="logo-circle">JR</div>
+    <div>
+      <h1>JR Training Institute</h1>
+      <p>Empowering Careers Through Skills</p>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#register">Register</a>
+  <a href="#students">Registered Students</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+
+  <section class="card" id="register">
+    <h2>Student Registration Form</h2>
+    <form id="regForm" novalidate>
+
+      <div class="field">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" placeholder="Enter your full name">
+        <span class="error-msg" id="err-fullName"></span>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com">
+        <span class="error-msg" id="err-email"></span>
+      </div>
+
+      <div class="field">
+        <label for="mobile">Mobile Number</label>
+        <input type="tel" id="mobile" placeholder="10 digit mobile number" maxlength="10">
+        <span class="error-msg" id="err-mobile"></span>
+      </div>
+
+      <div class="field">
+        <label>Gender</label>
+        <div class="radio-group">
+          <label><input type="radio" name="gender" value="Male"> Male</label>
+          <label><input type="radio" name="gender" value="Female"> Female</label>
+          <label><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+        <span class="error-msg" id="err-gender"></span>
+      </div>
+
+      <div class="field">
+        <label for="department">Department</label>
+        <select id="department">
+          <option value="">-- Select Department --</option>
+          <option value="CSE">CSE</option>
+          <option value="IT">IT</option>
+          <option value="ECE">ECE</option>
+          <option value="EEE">EEE</option>
+          <option value="MECH">MECH</option>
+          <option value="CIVIL">CIVIL</option>
+        </select>
+        <span class="error-msg" id="err-department"></span>
+      </div>
+
+      <div class="field">
+        <label for="course">Course</label>
+        <select id="course">
+          <option value="">-- Select Course --</option>
+          <option value="Web Development">Web Development</option>
+          <option value="AI & Machine Learning">AI & Machine Learning</option>
+          <option value="Data Science">Data Science</option>
+          <option value="Java Full Stack">Java Full Stack</option>
+          <option value="Cyber Security">Cyber Security</option>
+        </select>
+        <span class="error-msg" id="err-course"></span>
+      </div>
+
+      <div class="field full-width">
+        <label>Skills</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="skills" value="HTML"> HTML</label>
+          <label><input type="checkbox" name="skills" value="CSS"> CSS</label>
+          <label><input type="checkbox" name="skills" value="JavaScript"> JavaScript</label>
+          <label><input type="checkbox" name="skills" value="Python"> Python</label>
+          <label><input type="checkbox" name="skills" value="Java"> Java</label>
+          <label><input type="checkbox" name="skills" value="SQL"> SQL</label>
+        </div>
+        <span class="error-msg" id="err-skills"></span>
+      </div>
+
+      <div class="field">
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob">
+        <span class="error-msg" id="err-dob"></span>
+      </div>
+
+      <div class="field full-width">
+        <label for="address">Address</label>
+        <textarea id="address" placeholder="Enter your full address"></textarea>
+        <span class="error-msg" id="err-address"></span>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" class="btn-submit">Submit</button>
+        <button type="reset" class="btn-reset" id="resetBtn">Reset</button>
+      </div>
+
+    </form>
+  </section>
+
+  <section class="card" id="students">
+    <h2>Registered Students</h2>
+    <div class="table-wrap">
+      <table id="studentTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Gender</th>
+            <th>Department</th>
+            <th>Course</th>
+            <th>Skills</th>
+            <th>DOB</th>
+            <th>Address</th>
+          </tr>
+        </thead>
+        <tbody id="studentTableBody">
+          <tr id="emptyRow">
+            <td colspan="10" class="empty-state">No students registered yet. Fill the form above to add one.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <p>&copy; 2026 JR Training Institute. All rights reserved.</p>
+  <p>Contact: info@jrtraininginstitute.com | +91 98765 43210</p>
+</footer>
+
+<script>
+  const form = document.getElementById('regForm');
+  const tbody = document.getElementById('studentTableBody');
+  const emptyRow = document.getElementById('emptyRow');
+  let studentCount = 0;
+
+  function setError(id, message){
+    document.getElementById('err-' + id).textContent = message;
+  }
+
+  function clearErrors(){
+    document.querySelectorAll('.error-msg').forEach(el => el.textContent = '');
+  }
+
+  function calculateAge(dobString){
+    const dob = new Date(dobString);
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const m = today.getMonth() - dob.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+      age--;
+    }
+    return age;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    clearErrors();
+    let isValid = true;
+
+    const fullName = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const genderEl = document.querySelector('input[name="gender"]:checked');
+    const department = document.getElementById('department').value;
+    const course = document.getElementById('course').value;
+    const skillEls = document.querySelectorAll('input[name="skills"]:checked');
+    const dob = document.getElementById('dob').value;
+    const address = document.getElementById('address').value.trim();
+
+    // Full Name
+    if (fullName === '') {
+      setError('fullName', 'Full name is required.');
+      isValid = false;
+    }
+
+    // Email
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (email === '') {
+      setError('email', 'Email is required.');
+      isValid = false;
+    } else if (!emailPattern.test(email)) {
+      setError('email', 'Enter a valid email address.');
+      isValid = false;
+    }
+
+    // Mobile
+    const mobilePattern = /^[0-9]{10}$/;
+    if (mobile === '') {
+      setError('mobile', 'Mobile number is required.');
+      isValid = false;
+    } else if (!mobilePattern.test(mobile)) {
+      setError('mobile', 'Mobile number must be exactly 10 digits.');
+      isValid = false;
+    }
+
+    // Gender
+    if (!genderEl) {
+      setError('gender', 'Please select a gender.');
+      isValid = false;
+    }
+
+    // Department
+    if (department === '') {
+      setError('department', 'Please select a department.');
+      isValid = false;
+    }
+
+    // Course
+    if (course === '') {
+      setError('course', 'Please select a course.');
+      isValid = false;
+    }
+
+    // Skills
+    if (skillEls.length === 0) {
+      setError('skills', 'Select at least one skill.');
+      isValid = false;
+    }
+
+    // DOB + Age
+    if (dob === '') {
+      setError('dob', 'Date of birth is required.');
+      isValid = false;
+    } else if (calculateAge(dob) <= 18) {
+      setError('dob', 'Age must be greater than 18.');
+      isValid = false;
+    }
+
+    // Address
+    if (address === '') {
+      setError('address', 'Address is required.');
+      isValid = false;
+    }
+
+    if (!isValid) return;
+
+    // Add row to table
+    studentCount++;
+    if (emptyRow) emptyRow.remove();
+
+    const skillsHtml = Array.from(skillEls)
+      .map(s => `<span class="skill-tag">${s.value}</span>`)
+      .join(' ');
+
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${studentCount}</td>
+      <td>${fullName}</td>
+      <td>${email}</td>
+      <td>${mobile}</td>
+      <td>${genderEl.value}</td>
+      <td>${department}</td>
+      <td>${course}</td>
+      <td>${skillsHtml}</td>
+      <td>${dob}</td>
+      <td>${address}</td>
+    `;
+    tbody.appendChild(row);
+
+    form.reset();
+    clearErrors();
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    clearErrors();
+  });
+</script>
+
+</body>
+</html>
